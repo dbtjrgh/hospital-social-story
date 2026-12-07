@@ -9,4 +9,9 @@ Thumbs.db
 release/
 out/
 *.tsbuildinfo
-hospitals/
+
+# 음성 엔진 (yarn fetch-engine 으로 받음, 약 391MiB)
+voice-engine/
+release/
+out/
+*.tsbuildinfo

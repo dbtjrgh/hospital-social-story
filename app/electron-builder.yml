@@ -3,17 +3,20 @@ productName: 병원 검사 연습
 executableName: social-story
 directories:
   output: release
-# 앱에 넣을 파일: electron-vite 빌드 결과(out/ = 창·프리로드·화면 + 공통 그림, out/player = 웹으로 내보내기 틀)와 창 아이콘 (원고 원본·문서는 넣지 않음)
+# 앱에 넣을 파일: electron-vite 빌드 결과 중 창(out/main)·프리로드(out/preload)와 창 아이콘, studio/ = 기획 편집기 (src/main/studio.ts)
 files:
-  - out/**/*
+  - out/main/**/*
+  - out/preload/**/*
   - resources/**/*
-# 새 프로젝트의 기본 틀 = 병원 팩 하나 (yarn build:app <병원id> 가 환경 변수 HOSPITAL 로 정함) → 설치 폴더 resources/template
+  - studio/**/*
+# 새 프로젝트의 기본 틀 = 병원 팩 하나 (hospital.json = 기관 정보. yarn build:app <병원id> 가 환경 변수 HOSPITAL 로 정함) → 설치 폴더 resources/template
 extraResources:
   - from: ../hospitals/${env.HOSPITAL}
     to: template
-  # 발표 자료 (메뉴 문서 → 발표 자료 열기, CLAUDE.md 5-1c). 이 공개본에는 presentation 폴더가 없음
-  - from: ../presentation
-    to: presentation
+  # 음성 엔진 Supertonic 3 + onnxruntime-web + 라이선스 (yarn fetch-engine, tools/voice-engine.mjs). app.asar 밖에 둠 (약 391MiB)
+  # 어느 폴더를 넣을지는 yarn build:app 이 SS_ENGINE_DIR 로 정함: 개발용 = voice-engine, 배포용 잠금(--locked) = build/no-voice-engine (안내 글만, 11-10)
+  - from: ${env.SS_ENGINE_DIR}
+    to: voice-engine
 # 탐색기에서 .ssproj 를 더블클릭하면 이 앱으로 열림 (src/main/index.ts ssprojArg)
 fileAssociations:
   - ext: ssproj

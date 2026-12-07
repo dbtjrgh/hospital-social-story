@@ -1,6 +1,6 @@
-// .ssproj — 프로젝트 파일 자체 포맷 (본인 결정 2026-10-08, CLAUDE.md 1-c)
+// .ssproj — 프로젝트 파일 자체 포맷 (본인 결정 2026-10-08, docs/react-version.md 1-c)
 // 일반 압축 프로그램으로 풀 수 없게: zip 이 아니라 우리 구조 + 파일마다 압축·암호화.
-// Electron 없이 Node 기본 기능(crypto·zlib·fs)만 씀 → 자동 점검(tests/ssproj.spec.ts)에서 바로 시험 가능.
+// Electron 없이 Node 기본 기능(crypto·zlib·fs)만 씀 → 자동 점검(tests-studio/ssproj.spec.ts)에서 바로 시험 가능.
 //
 // 구조 (숫자는 리틀 엔디언)
 //   머리 32바이트: 'SSPJ' | 컨테이너 버전 u16 | 표시 u16 (1 = 암호화) | 목록 위치 u64 | 목록 길이 u32 | 0 채움
@@ -9,7 +9,7 @@
 // 한계 (본인에게 알림): 키가 앱 안에 있으므로 앱을 뜯어보는 사람까지는 못 막음. 목표는 "압축 프로그램·이름 바꾸기로는 안 열림"
 //   + 망가지거나 고친 파일을 열 때 알아챔 (GCM 인증 태그).
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
-import { open, readdir, readFile, rename, rm, stat, writeFile, mkdir, copyFile } from 'node:fs/promises';
+import { open, readdir, readFile, rename, stat, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 
@@ -24,7 +24,7 @@ const INDEX_AAD = '#index';
 /** 이미 압축된 형식은 다시 압축하지 않음 (줄지 않고 느리기만 함) */
 const STORED_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.mp3', '.m4a', '.ogg', '.mp4', '.webm']);
 
-/** 앱 안에 둔 키 (위 "한계" 참고). 공개본은 실제 제품과 다른 값이라 서로의 파일을 못 엶. 바꾸면 예전 파일을 못 여므로 컨테이너 버전과 같이만 바꿀 것 */
+/** 앱 안에 둔 키 (위 "한계" 참고). 바꾸면 예전 파일을 못 여므로 컨테이너 버전과 같이만 바꿀 것 */
 const KEY = createHash('sha256').update('example:social-story:ssproj:v1').digest();
 
 /** 열 때 나는 문제를 사용자에게 쉬운 말로 보여 주려고 종류를 나눔 */
@@ -90,7 +90,7 @@ function safeTarget(root: string, path: string): string {
 
 /**
  * 폴더(sourceDir) 전체를 .ssproj 하나로 저장. 안전하게: 임시 파일에 다 쓴 뒤 바꿔치기, 직전 파일은 <이름>.bak 으로 남김
- * (자체 포맷이라 깨지면 다른 도구로 살릴 수 없어서 — CLAUDE.md 1-c ④)
+ * (자체 포맷이라 깨지면 다른 도구로 살릴 수 없어서 — docs/react-version.md 1-c ④)
  */
 export async function writeSsproj(sourceDir: string, filePath: string): Promise<void> {
   const files = await listFiles(sourceDir);
@@ -178,7 +178,7 @@ export async function readSsproj(filePath: string, targetDir: string): Promise<v
   }
 }
 
-/** 폴더 비우기·지우기 (작업 폴더 정리용) */
-export async function removeDir(dir: string): Promise<void> {
-  await rm(dir, { recursive: true, force: true });
+/** 파일 이름에 확장자가 없으면 .ssproj 를 붙임 (저장 대화창에서 이름만 친 경우) */
+export function withSsprojExt(filePath: string): string {
+  return extname(filePath).toLowerCase() === SSPROJ_EXT ? filePath : `${filePath}${SSPROJ_EXT}`;
 }

@@ -1,47 +1,33 @@
 // 프리로드 (화면이 열리기 전에 도는 코드, electron-vite 가 out/preload/index.cjs 로 빌드)
-// 화면(src/renderer)에 편집기 기능을 필요한 만큼만 내보냄 → window.ssApp (타입: src/renderer/src/env.d.ts)
-// 웹 납품(브라우저)에는 이 파일이 없어서 window.ssApp 도 없음 → 화면은 content/project.json 을 읽고 편집 기능도 없음
-import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
+// 기획 편집기(app/studio, src/main/studio.ts)에 편집기 기능을 필요한 만큼만 내보냄 → window.ssStudio
+// 브라우저로 연 편집기에는 이 파일이 없어서 window.ssStudio 도 없음 (그때는 브라우저 저장)
+import { contextBridge, ipcRenderer, webUtils } from 'electron';
 
-contextBridge.exposeInMainWorld('ssApp', {
-  /** 열린 프로젝트의 원고·사진 목록과 사진·소리 주소 앞부분 (project://media/) */
-  getProject: () => ipcRenderer.invoke('project:get'),
-  /** 되돌리기·저장 상태 */
-  getEditState: () => ipcRenderer.invoke('edit:state'),
-  /** 편집 적용 (사진·소리 넣기, 원고 칸 바꾸기). 성공하면 앱이 화면을 다시 띄움 */
-  applyEdit: (ops: unknown[], label: string, options?: { reload?: boolean }) => ipcRenderer.invoke('edit:apply', ops, label, options),
-  undo: () => ipcRenderer.invoke('edit:undo'),
-  redo: () => ipcRenderer.invoke('edit:redo'),
-  save: () => ipcRenderer.invoke('file:save'),
-  /** 웹으로 내보내기 (저장 대화창 → zip) · 내보낸 zip 을 탐색기에서 보기 */
-  exportWeb: () => ipcRenderer.invoke('file:export'),
-  showExport: () => ipcRenderer.invoke('file:show-export'),
-  /** 내보낸 zip 확인 (점검 + 잠깐 웹서버 → 기본 브라우저). last = 방금 내보낸 zip, 아니면 고르기 창 · 다시 열기 · 서버 끄기 */
-  checkExport: (last?: boolean) => ipcRenderer.invoke('file:check-export', last),
-  openCheck: () => ipcRenderer.invoke('file:check-open'),
-  stopCheck: () => ipcRenderer.invoke('file:check-stop'),
-  /** 메뉴 파일 → 내보낸 zip 브라우저로 확인 (Ctrl+Shift+B) */
-  onCheck: (cb: () => void) => {
-    const listener = () => cb();
-    ipcRenderer.on('editor:check', listener);
-    return () => ipcRenderer.removeListener('editor:check', listener);
+contextBridge.exposeInMainWorld('ssStudio', {
+  /** 병원용 잠금 설치본인가 (yarn build:app --locked): 편집기는 사진·영상·소리만 바꿀 수 있음.
+   *  함수로 둠 — 프리로드를 같이 쓰는 다른 창이 열릴 때 묻지 않게 (기획 편집기 창만 대답하는 곳이 있음) */
+  isEditLocked: (): boolean => ipcRenderer.sendSync('studio:edit-lock') === true,
+  /** 설치본에 AI 음성 엔진이 들었나 (11-10: 배포용 잠금 설치본은 엔진을 뺌 — 글을 못 고치니 음성은 미리 만든 파일만 씀).
+   *  없으면 app-bridge.js 가 엔진을 인터넷에서 받지 않게 막음 */
+  hasVoiceEngine: (): boolean => ipcRenderer.sendSync('studio:has-engine') === true,
+  /** [검사 저장]·[저장하기] 내용(JSON 글자)을 .ssproj 에 씀. 새 프로젝트면 앱이 저장 위치를 물음. 못 쓰면 오류 */
+  saveWorkspace: async (json: string) => {
+    const res = await ipcRenderer.invoke('studio:save', json);
+    if (!res?.ok) throw new Error(res?.message || '저장하지 못했어요');
   },
-  /** 메뉴 파일 → 웹으로 내보내기 (Ctrl+B) → 화면이 빠진 것을 먼저 보여 줌 */
-  onExport: (cb: () => void) => {
-    const listener = () => cb();
-    ipcRenderer.on('editor:export', listener);
-    return () => ipcRenderer.removeListener('editor:export', listener);
+  /** 앱이 넣어 준 .ssproj 내용을 화면이 못 읽음 → 앱이 그 파일과 끊음 (다음 저장은 새 파일로) */
+  loadFailed: (why: string) => ipcRenderer.invoke('studio:load-failed', why),
+  /** [불러오기]에서 고른 .ssproj 파일 → 그 안의 내용(JSON 글자). 못 읽으면 오류 (파일 위치는 webUtils 로만 알 수 있음) */
+  readProjectFile: async (file: File) => {
+    const res = await ipcRenderer.invoke('studio:read-project', webUtils.getPathForFile(file));
+    if (!res?.ok) throw new Error(res?.message || '프로젝트 파일을 읽지 못했어요');
+    return String(res.json);
   },
-  /** 저장 상태가 바뀌면 (자동 저장 등) */
-  onEditState: (cb: (state: unknown) => void) => {
-    const listener = (_e: IpcRendererEvent, state: unknown) => cb(state);
-    ipcRenderer.on('edit:state', listener);
-    return () => ipcRenderer.removeListener('edit:state', listener);
-  },
-  /** 메뉴의 편집 모드(Ctrl+E)·미리보기(F5) */
-  onMode: (cb: (mode: string) => void) => {
-    const listener = (_e: IpcRendererEvent, mode: string) => cb(mode);
-    ipcRenderer.on('editor:mode', listener);
-    return () => ipcRenderer.removeListener('editor:mode', listener);
-  },
+  /** 불러오기 "전체 교체" 전 → 열려 있던 .ssproj 를 덮지 않게 새 파일로 저장하게 함 */
+  forgetFile: () => ipcRenderer.invoke('studio:forget-file'),
+  /** 불러오기 "전체 교체"로 고른 .ssproj 를 열린 파일로 → 다음 저장은 묻지 않고 그 파일에 */
+  adoptReadFile: () => ipcRenderer.invoke('studio:adopt-read'),
+  /** 지금 열린 .ssproj 위치 (새 프로젝트면 null) · 그 폴더를 탐색기로 열기 */
+  filePath: (): Promise<string | null> => ipcRenderer.invoke('studio:file-path'),
+  showFile: () => ipcRenderer.invoke('studio:show-file'),
 });

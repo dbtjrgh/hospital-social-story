@@ -1,0 +1,6 @@
+{
+  "_설명": "기관 정보 (과업지시서 E03, 11-10 정함: 병원명·대표 연락처는 우리가 병원별 설치본에 넣음, 병원은 못 고침). 편집기 설치본(yarn build:app <id> · yarn hospital-zip <id>)이 새 프로젝트를 열 때 병원명·탭 제목·하단 정보(footnote = 저작권·대표 연락처)를 이 값으로 채움 (src/main/studio.ts). 로고는 병원이 편집기에서 넣음",
+  "id": "SampleHospital",
+  "name": "예시병원",
+  "footnote": "© 예시병원 · 병원 방문 지원 콘텐츠"
+}
