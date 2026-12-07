@@ -1,9 +1,9 @@
-// 음성 엔진 = Supertone 의 공개 모델 Supertonic 3 + onnxruntime-web — 설치본에 넣는 파일 목록 (CLAUDE.md 1-b "진행 방향" 3)
+// 음성 엔진 = Supertone 의 공개 모델 Supertonic 3 + onnxruntime-web — 설치본에 넣는 파일 목록
 // 받기: yarn fetch-engine (tools/fetch-engine.mjs) → app/voice-engine/ (git 에는 안 올림, 약 391MiB)
-// 설치본: electron-builder.yml extraResources → 설치 폴더 resources/voice-engine. 기획 편집기가 인터넷 대신 여기서 읽음 (app/studio/app-bridge.js)
+// 설치본: electron-builder.yml extraResources → 설치 폴더 resources/voice-engine. 콘텐츠 편집기가 인터넷 대신 여기서 읽음 (app/studio/app-bridge.js)
 //
-// 주소·크기는 기획 편집기(app/studio/index.html V32_FILES)와 같음.
-// 폴더 모양은 기획 편집기의 "엔진 폴더 고르기"와 같음 → voice-engine/supertonic3 폴더를 USB 로 주면 브라우저에서도 쓸 수 있음
+// 주소·크기는 콘텐츠 편집기(app/studio/index.html V32_FILES)와 같음.
+// 폴더 모양은 콘텐츠 편집기의 "엔진 폴더 고르기"와 같음 → voice-engine/supertonic3 폴더를 USB 로 주면 브라우저에서도 쓸 수 있음
 //   supertonic3/onnx/…  supertonic3/voice_styles/F1.json  supertonic3/ort/…  + 라이선스 4개
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,11 +1,11 @@
 // 프리로드 (화면이 열리기 전에 도는 코드, electron-vite 가 out/preload/index.cjs 로 빌드)
-// 기획 편집기(app/studio, src/main/studio.ts)에 편집기 기능을 필요한 만큼만 내보냄 → window.ssStudio
+// 콘텐츠 편집기(app/studio, src/main/studio.ts)에 편집기 기능을 필요한 만큼만 내보냄 → window.ssStudio
 // 브라우저로 연 편집기에는 이 파일이 없어서 window.ssStudio 도 없음 (그때는 브라우저 저장)
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
 
 contextBridge.exposeInMainWorld('ssStudio', {
   /** 병원용 잠금 설치본인가 (yarn build:app --locked): 편집기는 사진·영상·소리만 바꿀 수 있음.
-   *  함수로 둠 — 프리로드를 같이 쓰는 다른 창이 열릴 때 묻지 않게 (기획 편집기 창만 대답하는 곳이 있음) */
+   *  함수로 둠 — 프리로드를 같이 쓰는 다른 창이 열릴 때 묻지 않게 (콘텐츠 편집기 창만 대답하는 곳이 있음) */
   isEditLocked: (): boolean => ipcRenderer.sendSync('studio:edit-lock') === true,
   /** 설치본에 AI 음성 엔진이 들었나 (11-10: 배포용 잠금 설치본은 엔진을 뺌 — 글을 못 고치니 음성은 미리 만든 파일만 씀).
    *  없으면 app-bridge.js 가 엔진을 인터넷에서 받지 않게 막음 */

@@ -1,4 +1,4 @@
-// 연습 종류 고르기 점검 (A안 ②, CLAUDE.md 1-b) — yarn test:studio
+// 연습 종류 고르기 점검 — yarn test:studio
 //   편집기(app/studio/index.html)를 브라우저 모드로 열어 데이터 · 편집 칸 · 아이 화면 · AI 음성 문장 · 내보내기를 확인
 //   편집기 코드는 기본 JS 라 이 파일도 JS (page.evaluate 안에서 편집기 전역 이름 store·UI 등을 그대로 씀)
 //   아이 화면은 AI 음성 걷기와 같은 V22_WALK_HEAD(시간 25배속, 읽은 문장을 window.__hvSaid 에 모음)를 붙여서 빨리 돌림
@@ -62,7 +62,7 @@ async function pickKind(page, name) {
   await page.waitForTimeout(300);
 }
 
-/** 칸이 없는 내용의 기본 연습 = PDF 쪽 연습 (A안 결정 2). 엑스레이는 숨 참기 3단계 (11-06 스토리보드 XR 12) */
+/** 칸이 없는 내용의 기본 연습 = PDF 쪽 연습. 엑스레이는 숨 참기 3단계 (11-06 스토리보드 XR 12) */
 const DEFAULT_KINDS = { xray: 'breathHold', ultrasound: 'tapArea', ecg: 'placePads', blood: 'hold', iv: 'sequence' };
 /** 검사별 연습 종류 {xray: …} (편집기 안에서 부름: 검사 내용 목록을 받음) */
 function kindsByExam(list) {

@@ -1,5 +1,5 @@
 // 앱 창 = 편집기 (Electron 메인 프로세스, electron-vite 가 out/main/index.js 로 빌드)
-// 편집기 화면은 기획 편집기(app/studio/index.html)를 띄움 → ./studio.ts (CLAUDE.md 1-b "진행 방향")
+// 편집기 화면은 콘텐츠 편집기(app/studio/index.html)를 띄움 → ./studio.ts
 // 예전 React 편집기는 11-10 에 지움 (git 기록에 남음)
 import { app, protocol } from 'electron';
 import { existsSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { setupUpdater } from './updater';
 // 자동 점검(tools/studio-app-check.mjs)은 따로 만든 폴더를 씀 → 사용자 복구본·로그를 건드리지 않음. 설치한 앱에서는 안 씀
 if (!app.isPackaged && process.env.SS_USER_DATA) app.setPath('userData', process.env.SS_USER_DATA);
 
-// 기획 편집기 주소 (./studio.ts). 같은 주소에서 app-bridge.js·음성 엔진을 받음
+// 콘텐츠 편집기 주소 (./studio.ts). 같은 주소에서 app-bridge.js·음성 엔진을 받음
 protocol.registerSchemesAsPrivileged([{ scheme: STUDIO_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
 // 로그 파일은 ./log.ts (%APPDATA%\hospital-social-story\logs)

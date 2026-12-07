@@ -1,4 +1,4 @@
-// 앱(Electron)에서만 도는 코드 — 기획 편집기(index.html) 맨 끝에서 불림. CLAUDE.md 1-b "진행 방향 A안"
+// 앱(Electron)에서만 도는 코드 — 콘텐츠 편집기(index.html) 맨 끝에서 불림.
 // 브라우저로 index.html 을 그냥 열면 window.ssStudio 가 없어서 아무것도 안 함 → 기획 파일 그대로 동작
 //
 // 저장 자체는 index.html 의 [앱] 표시 네 곳 (persistCache · v24Write · bootstrapService 두 곳) 에서 window.ssStudio 를 부름.

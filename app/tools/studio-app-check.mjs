@@ -1,4 +1,4 @@
-// 기획 편집기 앱 한 바퀴 점검 — yarn studio-app-check (A안 ②, CLAUDE.md 1-b)
+// 콘텐츠 편집기 앱 한 바퀴 점검 — yarn studio-app-check
 //   yarn test:studio 는 편집기를 브라우저로 열어 보는 것 → 이것은 실제 앱(Electron)으로:
 //   새 프로젝트 → 정맥주사 연습을 심호흡으로 → [검사 저장] + AI 음성 만들기(설치본 엔진) → 다시 열기 → 내보내기 2종을 바깥 요청 없이 열어 끝까지
 // 필요한 것: 음성 엔진(yarn fetch-engine, PC 마다 한 번). 앱 코드는 스크립트가 먼저 빌드함 (electron-vite build)

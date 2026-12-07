@@ -1,4 +1,4 @@
-// 기획 편집기 창 (A안 ①, CLAUDE.md 1-b "진행 방향") — 기획에서 받은 편집기(app/studio/index.html)를 앱 창에 띄움
+// 콘텐츠 편집기 창 — 편집기(app/studio/index.html)를 앱 창에 띄움
 //
 // 주소: studio://app/index.html = app/studio 폴더 (설치한 앱은 app.asar 안 studio/)
 // 저장: 화면의 [검사 저장]·[저장하기] → window.ssStudio.saveWorkspace(json) (src/preload) → 여기서 .ssproj 에 씀.
@@ -240,7 +240,7 @@ async function openProject(file?: string): Promise<void> {
   try {
     const json = await readWorkspace(target);
     await showWorkspace(json, target);
-    writeLog('info', `기획 편집기 열기: ${target}`);
+    writeLog('info', `콘텐츠 편집기 열기: ${target}`);
   } catch (err) {
     showError('프로젝트를 열지 못했어요', err);
   }
@@ -262,7 +262,7 @@ async function saveAs(): Promise<void> {
     fromRecovery = false;
     updateTitle();
     await win.webContents.executeJavaScript('window.appMarkSaved()', true);
-    writeLog('info', `기획 편집기 다른 이름으로 저장: ${target}`);
+    writeLog('info', `콘텐츠 편집기 다른 이름으로 저장: ${target}`);
   } catch (err) {
     showError('저장하지 못했어요', err);
   }
@@ -369,7 +369,7 @@ async function askRecovery(message: string): Promise<string | null> {
 /** 화면 프로세스가 죽음 → 복구본은 지우지 않고, 복구본(있으면)이나 마지막 저장본으로 다시 띄움 */
 async function afterCrash(reason: string): Promise<void> {
   keepRecovery = true;
-  writeLog('error', `기획 편집기 화면 프로세스 종료: ${reason}`);
+  writeLog('error', `콘텐츠 편집기 화면 프로세스 종료: ${reason}`);
   if (!win) return;
   const recovered = await askRecovery('편집기 화면이 멈췄어요. 마지막 복구본(최대 2분 전)으로 다시 띄울까요?');
   if (recovered) await showWorkspace(recovered, null, true);
@@ -439,7 +439,7 @@ function handleDownloads(): void {
 }
 
 function registerIpc(): void {
-  // [검사 저장]·[저장하기]·AI 음성 중간 저장·불러오기 (app/studio/index.html 의 [앱] 표시). 기획 편집기 창에서 온 것만
+  // [검사 저장]·[저장하기]·AI 음성 중간 저장·불러오기 (app/studio/index.html 의 [앱] 표시). 콘텐츠 편집기 창에서 온 것만
   ipcMain.handle('studio:save', async (event, json: unknown) => {
     if (!win || event.sender !== win.webContents) return { ok: false, message: '편집기 창이 아니에요' };
     if (typeof json !== 'string') return { ok: false, message: '저장할 내용이 없어요' };
@@ -461,11 +461,11 @@ function registerIpc(): void {
         fromRecovery = false;
         updateTitle();
       }
-      writeLog('info', `기획 편집기 저장: ${target}`);
+      writeLog('info', `콘텐츠 편집기 저장: ${target}`);
       return { ok: true };
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      writeLog('error', `기획 편집기 저장 실패: ${message}`);
+      writeLog('error', `콘텐츠 편집기 저장 실패: ${message}`);
       return { ok: false, message };
     }
   });
@@ -477,7 +477,7 @@ function registerIpc(): void {
     keepRecovery = keepRecovery || fromRecovery;
     fromRecovery = false;
     updateTitle();
-    writeLog('error', `기획 편집기가 프로젝트를 읽지 못함: ${from} — ${String(why)}`);
+    writeLog('error', `콘텐츠 편집기가 프로젝트를 읽지 못함: ${from} — ${String(why)}`);
     void dialog.showMessageBox(win, {
       type: 'warning',
       title: APP_NAME,

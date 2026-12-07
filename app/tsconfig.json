@@ -1,7 +1,7 @@
 {
   // electron-vite 표준: 이 파일은 설정을 묶기만 함 (편집기가 파일마다 맞는 설정을 찾음)
   //   tsconfig.node.json = Electron 창·프리로드, 설정 파일, tools, 자동 점검(tests-studio 의 .ts)
-  //   편집기 화면(app/studio)은 기획에서 받은 HTML 이라 타입 검사 밖
+  //   편집기 화면(app/studio)은 한 파일 HTML 이라 타입 검사 밖
   // 타입 검사: yarn typecheck
   "files": [],
   "references": [{ "path": "./tsconfig.node.json" }]

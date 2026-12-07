@@ -748,7 +748,7 @@ function sequenceItemsProblem(list){
  if(new Set(list).size!==list.length)return '이름이 같은 카드가 있어요.';
  return '';
 }
-/** 칸이 없는 옛 파일·기본 내용의 연습 종류 = PDF 쪽 연습 (A안 결정 2).
+/** 칸이 없는 옛 파일·기본 내용의 연습 종류 = PDF 쪽 연습.
     엑스레이는 11-06 스토리보드 XR 12 "숨 참기 3단계" (전에는 기획 기본 연습 = 숨 참기 타이머). 종류를 저장한 옛 파일은 그대로 */
 function defaultPracticeKind(content,s){
  if(!content||!s)return 'timer';

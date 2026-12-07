@@ -1,4 +1,4 @@
-// 기획 편집기(app/studio) 자동 점검 — yarn test:studio
+// 콘텐츠 편집기(app/studio) 자동 점검 — yarn test:studio
 //   서버 없이 편집기 파일을 Edge 로 바로 엶 (브라우저 모드 = 기획 기본 내용)
 //   프로젝트 파일(.ssproj) 포맷은 tests-studio/ssproj.spec.ts, 실제 앱(Electron) 한 바퀴는 yarn studio-app-check
 //   시험 결과 폴더는 test-results/studio (Playwright 가 돌 때마다 비움)

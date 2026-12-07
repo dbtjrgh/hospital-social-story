@@ -3,7 +3,7 @@ productName: 병원 검사 연습
 executableName: social-story
 directories:
   output: release
-# 앱에 넣을 파일: electron-vite 빌드 결과 중 창(out/main)·프리로드(out/preload)와 창 아이콘, studio/ = 기획 편집기 (src/main/studio.ts)
+# 앱에 넣을 파일: electron-vite 빌드 결과 중 창(out/main)·프리로드(out/preload)와 창 아이콘, studio/ = 콘텐츠 편집기 (src/main/studio.ts)
 files:
   - out/main/**/*
   - out/preload/**/*

@@ -1,7 +1,7 @@
 // 음성 엔진 받기 — yarn fetch-engine → app/voice-engine/ (약 391MiB, PC 마다 한 번. git 에는 안 올림)
 // 받을 파일 목록은 tools/voice-engine.mjs. 이미 받은 파일은 확인만 하고 건너뜀.
 //
-// 받은 파일이 맞는지 (기획 편집기는 크기만 봤음 → 여기서는 해시도 봄)
+// 받은 파일이 맞는지 (콘텐츠 편집기는 크기만 봤음 → 여기서는 해시도 봄)
 //   huggingface: 저장소 파일 목록 API 의 해시 (큰 파일 = sha256, 작은 파일 = git blob sha1)
 //   jsdelivr: 패키지 파일 목록 API 의 sha256
 //   GitHub 라이선스 2개: 해시 없음 (글 파일)

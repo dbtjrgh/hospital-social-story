@@ -1,4 +1,4 @@
-// 기획 편집기 점검 — 아이 화면 코드가 고친 뒤에도 빠진 것 없이 만들어지나 (A안 ②, CLAUDE.md 1-b)
+// 콘텐츠 편집기 점검 — 아이 화면 코드가 고친 뒤에도 빠진 것 없이 만들어지나
 //   yarn studio-golden save   지금 상태를 기준선으로 저장
 //   yarn studio-golden check  기준선과 비교 (기본)
 //
